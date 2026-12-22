@@ -5,7 +5,6 @@ import { Header } from './components/Header'
 import { QuoteListProvider } from './lib/quote-list'
 import { About } from './pages/About'
 import { Contact } from './pages/Contact'
-import { Credits } from './pages/Credits'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { ProductDetail } from './pages/ProductDetail'
@@ -50,7 +49,6 @@ export function App() {
           <Route path="about" element={<About />} />
           <Route path="quote" element={<Quote />} />
           <Route path="contact" element={<Contact />} />
-          <Route path="credits" element={<Credits />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

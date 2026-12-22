@@ -6,21 +6,22 @@ import { Photo } from '../components/Photo'
 import { Sample } from '../components/Sample'
 import { Steps } from '../components/Steps'
 import { residentialFaqs } from '../data/faqs'
-import { getProduct, type UseId } from '../data/products'
+import { pricing } from '../data/pricing'
+import { getProduct } from '../data/products'
 import { site } from '../data/site'
 import { usePageTitle } from '../lib/use-page'
 
-const needs: { use: UseId; slug: string; title: string; body: string }[] = [
-  { use: 'privacy', slug: 'board-on-board', title: 'Privacy', body: 'Solid boards or panels at 6 ft and up.' },
-  { use: 'pets', slug: 'shadowbox', title: 'Dogs and kids', body: 'No gaps to squeeze through, and gates that latch.' },
-  { use: 'pool', slug: 'aluminum-flat-top', title: 'A pool', body: 'Open metal styles that keep the water in view.' },
-  { use: 'front', slug: 'vinyl-picket', title: 'A front yard', body: 'Low pickets that mark the edge and keep the view.' },
-  { use: 'acreage', slug: 'four-board-paddock', title: 'Acreage', body: 'Board and rail for long runs over rolling ground.' },
+const needs = [
+  { slug: 'vinyl-privacy', title: 'Privacy', body: 'Solid 6 ft panels, in four colors.' },
+  { slug: 'pointed-picket', title: 'A front yard', body: 'Classic points that keep the house in view.' },
+  { slug: 'flat-top-picket', title: 'A garden or side yard', body: 'Open pickets under a clean top rail.' },
+  { slug: 'ranch-rail', title: 'Acreage', body: 'Three rails for paddocks and long runs.' },
 ]
+const { standardRate, longRunRate, longRunOver } = pricing.installation
 
 const options: [string, string, string][] = [
   ['Itemized parts list', 'Yes', 'Yes'],
-  ['Cut to your heights', 'Yes', 'Yes'],
+  ['Installation price', 'None', `$${standardRate} or $${longRunRate} a foot`],
   ['On-site measure', 'You measure', 'We measure'],
   ['Permit and HOA paperwork', 'Yours to file', 'We help you prepare it'],
   ['Post setting and build', 'You or your contractor', 'Our installers'],
@@ -35,13 +36,13 @@ export function Residential() {
         <div className="wrap">
           <div>
             <h1>A fence that suits the house and the budget.</h1>
-            <p>Buy materials at supplier-direct prices and build it yourself, or have us handle the job from measuring to the last gate latch.</p>
+            <p>Buy vinyl fencing at supplier-direct prices and build it yourself, or have us handle the job from measuring to the last gate latch.</p>
             <div className="actions">
               <Link to="/quote?type=homeowner" className="btn btn-primary">Get a home quote</Link>
               <Link to="/products" className="btn btn-outline">Browse styles</Link>
             </div>
           </div>
-          <Photo name="new-build" sizes="(min-width: 900px) 55vw, 100vw" focus="30% 40%" priority />
+          <Photo name="flat-top-homes" sizes="(min-width: 900px) 55vw, 100vw" focus="60% 50%" priority />
         </div>
       </section>
 
@@ -52,10 +53,10 @@ export function Residential() {
             {needs.map((n) => {
               const p = getProduct(n.slug)!
               return (
-                <li key={n.use}>
-                  <Link to={`/products?use=${n.use}`}>
+                <li key={n.slug}>
+                  <Link to={`/products/${n.slug}`}>
                     <span className="need-figure">
-                      <FenceDrawing profile={p.profile} height={p.defaultHeight} finish={p.finishes[0]} bays={1} frame={6.6} />
+                      <FenceDrawing profile={p.profile} height={p.height} color={p.colors[0]} />
                     </span>
                     <h3>{n.title}</h3>
                     <p>{n.body}</p>
@@ -72,7 +73,10 @@ export function Residential() {
           <div>
             <h2>Build it yourself, or hand it over</h2>
             <p className="lede">The materials and their price are the same either way. What changes is who does the work.</p>
-            <Photo name="privacy-garden" sizes="(min-width: 900px) 40vw, 100vw" />
+            <dl className="rates">
+              <div><dd>${standardRate}<small> a foot</small></dd><dt>Installed, up to {longRunOver} ft</dt></div>
+              <div><dd>${longRunRate}<small> a foot</small></dd><dt>Installed, over {longRunOver} ft</dt></div>
+            </dl>
           </div>
           <div className="table-wrap">
             <table className="compare">
@@ -95,10 +99,10 @@ export function Residential() {
           <div className="section-head"><h2>How an installation goes</h2></div>
           <Steps
             steps={[
-              { title: 'Quote', body: 'You send length, height and style. We send back a line-by-line price.' },
+              { title: 'Quote', body: 'You send a length and a style. We send back a line-by-line price.' },
               { title: 'Site visit', body: 'We measure, check the grade and agree where gates and corners go.' },
               { title: 'Marking', body: 'Permits are settled and 811 marks the utilities before anyone digs.' },
-              { title: 'Build', body: 'Posts are set first and left to cure, then rails, boards and gates.' },
+              { title: 'Build', body: 'Posts are set first and left to cure, then rails, panels and gates.' },
             ]}
           />
         </div>
@@ -107,14 +111,14 @@ export function Residential() {
       <section className="section photo-pair" aria-label="Representative styles">
         <div className="wrap">
           <figure>
-            <Photo name="picket-beds" sizes="(min-width: 900px) 50vw, 100vw" />
-            <figcaption><Link to="/products/vinyl-picket">Picket</Link> around a kitchen garden</figcaption>
+            <Photo name="privacy-yard" sizes="(min-width: 900px) 50vw, 100vw" />
+            <figcaption><Link to="/products/vinyl-privacy">Privacy fence</Link> around a back yard</figcaption>
           </figure>
           <figure>
-            <Photo name="courtyard-gate" sizes="(min-width: 900px) 40vw, 100vw" />
-            <figcaption><Link to="/products/wood-walk-gate">Wood gates</Link> onto a patio</figcaption>
+            <Photo name="pointed-close" sizes="(min-width: 900px) 40vw, 100vw" />
+            <figcaption><Link to="/products/pointed-picket">Pointed picket</Link> behind planting</figcaption>
           </figure>
-          <p className="photo-note">Representative photos, not Fenceaholic projects.</p>
+          <p className="photo-note">Supplier photos of the products we sell, not Fenceaholic projects.</p>
         </div>
       </section>
 

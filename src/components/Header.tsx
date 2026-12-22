@@ -33,7 +33,7 @@ export function Header() {
 
   return (
     <>
-      <p className="draft-bar">First-draft prototype. Prices, contact details and product specs are samples.</p>
+      <p className="draft-bar">Prototype for review. Email, hours and service area are samples, and the forms do not send yet.</p>
       <header className="site-header" data-open={open}>
         <div className="wrap header-row">
           <Link to="/" className="logo-link" aria-label="Fenceaholic home">

@@ -17,7 +17,7 @@ export function Photo({ name, sizes, className, focus, priority }: Props) {
     <img
       className={className}
       src={`${base}images/${name}.webp`}
-      srcSet={`${base}images/${name}-640.webp 640w, ${base}images/${name}.webp ${p.width}w`}
+      srcSet={`${base}images/${name}-720.webp 720w, ${base}images/${name}.webp ${p.width}w`}
       sizes={sizes}
       width={p.width}
       height={p.height}

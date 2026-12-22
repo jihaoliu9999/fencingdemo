@@ -1,16 +1,13 @@
 /**
- * Business details.
- *
- * CONFIRMED values come from the project brief. Everything under `sample` is a
- * placeholder so the prototype reads like a finished site. Replace those values
- * here before launch; nothing else in the code hard-codes them.
+ * Business details. `sample` values are placeholders: replace them here before
+ * launch. Nothing else in the code hard-codes them.
  */
 export const site = {
   name: 'Fenceaholic',
   region: 'Northern Virginia',
+  phone: { label: '(703) 687-7724', href: 'tel:+17036877724' },
 
   sample: {
-    phone: '(703) 555-0142',
     email: 'hello@fenceaholic.example',
     tradeEmail: 'trade@fenceaholic.example',
     hours: [

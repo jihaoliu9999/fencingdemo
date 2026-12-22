@@ -80,17 +80,18 @@ export function Contact() {
           </Field>
         </div>
         <button type="submit" className="btn btn-primary btn-wide" aria-disabled={sending}>{sending ? 'Sending…' : 'Send message'}</button>
-        <p className="form-note">This is a prototype, so the form works but nothing is sent. Please use made-up details.</p>
+        <p className="form-note">This is a prototype, so this form does not send yet. To reach us now, call {site.phone.label}.</p>
       </form>
 
       <aside className="contact-card">
-        <h2>Reach us directly <Sample>Sample details</Sample></h2>
+        <h2>Reach us directly</h2>
         <dl>
-          <div><dt>Phone</dt><dd><a href={`tel:${s.phone.replace(/\D/g, '')}`}>{s.phone}</a></dd></div>
+          <div><dt>Phone</dt><dd><a href={site.phone.href}>{site.phone.label}</a></dd></div>
           <div><dt>Homeowners</dt><dd><a href={`mailto:${s.email}`}>{s.email}</a></dd></div>
           <div><dt>Trade</dt><dd><a href={`mailto:${s.tradeEmail}`}>{s.tradeEmail}</a></dd></div>
           {s.hours.map(([d, h]) => <div key={d}><dt>{d}</dt><dd>{h}</dd></div>)}
         </dl>
+        <p><Sample>Sample email and hours</Sample></p>
       </aside>
     </div>
   )

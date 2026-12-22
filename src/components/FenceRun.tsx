@@ -1,18 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { getProduct } from '../data/products'
+import { money } from '../lib/format'
 import { FenceDrawing } from './FenceDrawing'
 
-const run: [slug: string, label: string][] = [
-  ['split-rail', 'Split rail'],
-  ['vinyl-picket', 'Picket'],
-  ['dog-ear-privacy', 'Dog-ear'],
-  ['shadowbox', 'Shadowbox'],
-  ['vinyl-privacy', 'Vinyl privacy'],
-  ['aluminum-spear-top', 'Aluminum'],
-  ['chain-link-galvanized', 'Chain-link'],
-  ['four-board-paddock', 'Paddock'],
-]
+const run = ['ranch-rail', 'flat-top-picket', 'pointed-picket', 'vinyl-privacy', 'privacy-gate'].map((slug) => getProduct(slug)!)
 
 /** One continuous fence, a bay of each style, all at the same scale. */
 export function FenceRun() {
@@ -36,20 +28,17 @@ export function FenceRun() {
 
   return (
     <ul className="fence-run" ref={ref} data-built={built}>
-      {run.map(([slug, label], i) => {
-        const p = getProduct(slug)!
-        return (
-          <li key={slug} style={{ '--i': i } as CSSProperties}>
-            <Link to={`/products/${slug}`}>
-              <span className="bay">
-                <FenceDrawing profile={p.profile} height={p.defaultHeight} finish={p.finishes[0]} bays={1} frame={6.8} />
-              </span>
-              <strong>{label}</strong>
-              <span className="bay-height">{p.defaultHeight} ft</span>
-            </Link>
-          </li>
-        )
-      })}
+      {run.map((p, i) => (
+        <li key={p.slug} data-wide={p.kind === 'gate'} style={{ '--i': i } as CSSProperties}>
+          <Link to={`/products/${p.slug}`}>
+            <span className="bay">
+              <FenceDrawing profile={p.profile} height={p.height} color={p.colors[0]} />
+            </span>
+            <strong>{p.name}</strong>
+            <span className="bay-note">{p.price ? `From ${money(p.price.amount)}` : 'Price on request'}</span>
+          </Link>
+        </li>
+      ))}
     </ul>
   )
 }

@@ -1,20 +1,15 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react'
 import { getProduct } from '../data/products'
+import type { Configuration } from './takeoff'
 import { useStored } from './storage'
 
-export interface QuoteItem {
+export interface QuoteItem extends Configuration {
   id: string
-  slug: string
-  height: number
-  finish: string
-  quantity: number
-  gates: number
-  installed: boolean
 }
 
 interface QuoteList {
   items: QuoteItem[]
-  add: (item: Omit<QuoteItem, 'id'>) => void
+  add: (item: Configuration) => void
   remove: (id: string) => void
   clear: () => void
 }
@@ -24,10 +19,10 @@ const Context = createContext<QuoteList | null>(null)
 const isItems = (value: unknown): value is QuoteItem[] =>
   Array.isArray(value) && value.every((i) => i && typeof i.id === 'string' && Boolean(getProduct(i.slug)))
 
-const lineId = (i: Omit<QuoteItem, 'id'>) => [i.slug, i.height, i.finish, i.installed].join('|')
+const lineId = (i: Configuration) => [i.slug, i.color, i.gateWidth, i.reinforced, i.installed].join('|')
 
 export function QuoteListProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useStored<QuoteItem[]>('fenceaholic.quote-list', [], isItems)
+  const [items, setItems] = useStored<QuoteItem[]>('fenceaholic.quote-list.v2', [], isItems)
 
   const value = useMemo<QuoteList>(
     () => ({

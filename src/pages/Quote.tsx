@@ -3,16 +3,15 @@ import { Link, useSearchParams } from 'react-router'
 import { Field } from '../components/Field'
 import { FenceDrawing } from '../components/FenceDrawing'
 import { FormDone } from '../components/FormDone'
-import { Sample } from '../components/Sample'
 import { Segmented } from '../components/Segmented'
-import { categories, getProduct } from '../data/products'
+import { getProduct, products } from '../data/products'
 import { site } from '../data/site'
 import { focusFirstError } from '../lib/focus'
 import { money, number, plural } from '../lib/format'
 import { isEmail, isPhone, isZip, submitForm, type Errors } from '../lib/forms'
 import { useQuoteList, type QuoteItem } from '../lib/quote-list'
 import { useStored } from '../lib/storage'
-import { calculateTakeoff } from '../lib/takeoff'
+import { calculateTakeoff, takeoffTotal } from '../lib/takeoff'
 import { usePageTitle } from '../lib/use-page'
 
 type Buyer = 'homeowner' | 'trade'
@@ -32,7 +31,7 @@ function validate(v: Values, buyer: Buyer, hasItems: boolean) {
   if (v.phone.trim() ? !isPhone(v.phone) : buyer === 'trade') e.phone = 'Enter a 10-digit phone number.'
   if (!isZip(v.zip)) e.zip = 'Enter a 5-digit ZIP code.'
   if (buyer === 'trade' && !v.company.trim()) e.company = 'Enter your company name.'
-  if (!hasItems && !v.material) e.material = 'Choose a material, or “Not sure yet”.'
+  if (!hasItems && !v.material) e.material = 'Choose a style, or “Not sure yet”.'
   if (v.length.trim() && !(Number(v.length.replace(/,/g, '')) > 0)) e.length = 'Enter the length in feet as a number.'
   return e
 }
@@ -47,6 +46,7 @@ export function Quote() {
   const [sending, setSending] = useState(false)
   const [done, setDone] = useState<{ reference: string; name: string; count: number } | null>(null)
   const form = useRef<HTMLFormElement>(null)
+  const totals = items.map((i) => takeoffTotal(calculateTakeoff(i)))
 
   const bind = (key: keyof Values) => ({
     value: values[key],
@@ -104,11 +104,11 @@ export function Quote() {
 
         <h2>The project</h2>
         <div className="fields">
-          <Field name="material" label="Material" optional={items.length > 0} error={errors.material} hint={items.length > 0 ? 'Already covered by your list. Add another if you need to.' : undefined}>
+          <Field name="material" label="Fence style" optional={items.length > 0} error={errors.material} hint={items.length > 0 ? 'Already covered by your list. Add another if you need to.' : undefined}>
             {(p) => (
               <select {...p} {...bind('material')}>
                 <option value="">Choose one</option>
-                {categories.map((c) => <option key={c.id}>{c.label}</option>)}
+                {products.map((p) => <option key={p.slug}>{p.name}</option>)}
                 <option>Not sure yet</option>
               </select>
             )}
@@ -164,7 +164,7 @@ export function Quote() {
         <button type="submit" className="btn btn-primary btn-wide" aria-disabled={sending}>
           {sending ? 'Sending…' : 'Send request'}
         </button>
-        <p className="form-note">This is a prototype, so the form works but nothing is sent. Please use made-up details.</p>
+        <p className="form-note">This is a prototype, so this form does not send yet. To reach us now, call {site.phone.label}.</p>
       </form>
 
       <aside className="quote-list" aria-label="Your quote list">
@@ -178,43 +178,42 @@ export function Quote() {
           <>
             <ul>{items.map((i) => <QuoteLine key={i.id} item={i} />)}</ul>
             <p className="quote-list-total">
-              <span>Estimate <Sample>Sample price</Sample></span>
-              <strong>{money(items.reduce((sum, i) => sum + lineTotal(i), 0))}</strong>
+              <span>Total before tax</span>
+              <strong>{money(totals.reduce((sum, t) => sum + t.amount, 0))}</strong>
             </p>
+            {totals.some((t) => t.partial) && <p className="form-note">Does not include materials priced on request.</p>}
             <Link to="/products" className="text-link">Add another product</Link>
           </>
         )}
         <div className="quote-list-help">
           <p>Would you rather talk it through?</p>
-          <p><strong>{site.sample.phone}</strong> <Sample /></p>
+          <p><a href={site.phone.href}>{site.phone.label}</a></p>
         </div>
       </aside>
     </div>
   )
 }
 
-function lineTotal(i: QuoteItem) {
-  const t = calculateTakeoff({ product: getProduct(i.slug)!, height: i.height, quantity: i.quantity, gates: i.gates })
-  return t.materials + (i.installed ? (t.installation ?? 0) : 0)
-}
-
 function QuoteLine({ item }: { item: QuoteItem }) {
   const { remove } = useQuoteList()
   const p = getProduct(item.slug)!
-  const finish = p.finishes.find((f) => f.name === item.finish) ?? p.finishes[0]
-  const amount = p.system.type === 'unit' ? plural(item.quantity, 'piece') : `${number(item.quantity)} ft`
+  const color = p.colors.find((c) => c.name === item.color) ?? p.colors[0]
+  const total = takeoffTotal(calculateTakeoff(item, p))
+  const details = [
+    p.kind === 'gate' ? `${plural(item.quantity, 'gate')}, ${item.gateWidth} ft wide` : `${number(item.quantity)} ft`,
+    color.name.toLowerCase(),
+    item.gates > 0 && `${plural(item.gates, 'gate')} at ${item.gateWidth} ft`,
+    item.reinforced && 'reinforced gate post',
+  ].filter(Boolean)
   return (
     <li>
-      <FenceDrawing profile={p.profile} height={item.height} finish={finish} bays={1} frame={item.height + 0.8} />
+      <FenceDrawing profile={p.profile} height={p.height} color={color} gateWidth={item.gateWidth} />
       <div>
         <Link to={`/products/${p.slug}`}>{p.name}</Link>
-        <p>
-          {amount}, {item.height} ft tall, {finish.name.toLowerCase()}
-          {item.gates > 0 && `, ${plural(item.gates, 'gate')}`}. {item.installed ? 'Installed' : 'Materials only'}.
-        </p>
+        <p>{details.join(', ')}. {item.installed ? 'Installed' : 'Materials only'}.</p>
         <button type="button" className="text-link" onClick={() => remove(item.id)} aria-label={`Remove ${p.name}`}>Remove</button>
       </div>
-      <strong>{money(lineTotal(item))}</strong>
+      <strong>{total.partial ? (total.amount ? <>{money(total.amount)}<small>plus materials</small></> : 'On request') : money(total.amount)}</strong>
     </li>
   )
 }

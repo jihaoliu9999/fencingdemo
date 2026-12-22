@@ -1,4 +1,12 @@
+import { pricing } from './pricing'
+
+const { standardRate, longRunRate, longRunOver } = pricing.installation
+
 export const residentialFaqs = [
+  {
+    q: 'What does installation cost?',
+    a: `$${standardRate} a foot for runs up to ${longRunOver} ft, and $${longRunRate} a foot for anything longer. Materials are priced separately, so you can see both numbers. Sales tax is extra.`,
+  },
   {
     q: 'Do I need a permit?',
     a: 'It depends on your county or city, the height, and whether the fence encloses a pool. Height limits are usually lower in front yards. We will go through it with you before you order, but the final word belongs to your local zoning office.',
@@ -13,10 +21,10 @@ export const residentialFaqs = [
   },
   {
     q: 'Can I buy the materials and build it myself?',
-    a: 'Yes. Every style in the catalog can be bought as materials only. Enter your footage on any product page to get a parts list, then add it to your quote.',
+    a: 'Yes. Everything we sell can be bought as materials only. Enter your footage on a product page to get a parts list, then add it to your quote.',
   },
   {
-    q: 'My yard slopes. Is that a problem?',
-    a: 'No. Boards can follow the grade, panels can step down it, and some metal panels rack to match the slope. Mention it in your request, because it changes post lengths and labor.',
+    q: 'How soon can I get it?',
+    a: 'The privacy fence and its gates are stock items. The two picket fences and the ranch fence are special orders and take about two and a half to three months.',
   },
 ]

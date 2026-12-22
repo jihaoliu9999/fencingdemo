@@ -1,95 +1,75 @@
-import type { Product } from '../data/products'
+import { installationRate, pricing } from '../data/pricing'
+import { getProduct, type Product } from '../data/products'
 
-/** How a product is assembled, which decides what a run of it is made of. */
-export type BuildSystem =
-  | { type: 'boards'; boardCover: number }
-  | { type: 'slats'; postSpacing: number; slatPitch: number }
-  | { type: 'panel'; panelWidth: number }
-  | { type: 'mesh'; postSpacing: number; roll: number }
-  | { type: 'rails'; rails: number; railLength: number; postSpacing: number }
-  | { type: 'unit'; unit: string }
-
-export interface TakeoffInput {
-  product: Product
-  height: number
-  /** Linear feet, or a count for products sold by the unit. */
+export interface Configuration {
+  slug: string
+  color: string
+  /** Linear feet for a fence, or a count for gates sold alone. */
   quantity: number
   gates: number
+  /** Width in feet. */
+  gateWidth: number
+  /** Add an aluminum insert for each gate post. */
+  reinforced: boolean
+  installed: boolean
 }
 
 export interface TakeoffLine {
   item: string
   quantity: number
-  unit: string
+  /** Omitted when the price is on request. */
+  amount?: number
 }
 
 export interface Takeoff {
   lines: TakeoffLine[]
-  materials: number
+  /** Null when materials are priced on request. */
+  materials: number | null
   installation: number | null
 }
 
-const GATE_WIDTH_FT = 4
-/** Sample allowance per walk gate. */
-export const GATE_PRICE = { materials: 285, installation: 190 }
+const SECTION_FT = 8
 
-/** Taller fences use more material. Sample curve, not a real price list. */
-export function heightFactor(product: Product, height: number) {
-  return 1 + (height / product.defaultHeight - 1) * 0.8
-}
-
-/** Rounded quantities for a straight run. For planning only, not for ordering. */
-export function calculateTakeoff({ product, height, quantity, gates }: TakeoffInput): Takeoff {
-  const { system } = product
-  const factor = heightFactor(product, height)
-
-  if (system.type === 'unit') {
-    return {
-      lines: [{ item: product.name, quantity, unit: quantity === 1 ? 'piece' : 'pieces' }],
-      materials: Math.round(product.price * factor * quantity),
-      installation: product.install ? product.install * quantity : null,
+/** Counts parts for one straight, level run and prices them where we have a price. */
+export function calculateTakeoff(config: Configuration, product: Product = getProduct(config.slug)!): Takeoff {
+  const lines: TakeoffLine[] = []
+  const priced = Boolean(product.price)
+  const add = (item: string, quantity: number, unitPrice?: number) => {
+    if (quantity > 0) {
+      lines.push({ item, quantity, amount: priced && unitPrice !== undefined ? unitPrice * quantity : undefined })
     }
   }
+  const { gateWidth } = config
+  const gates = product.kind === 'gate' ? config.quantity : config.gates
 
-  const run = Math.max(0, quantity - gates * GATE_WIDTH_FT)
-  const spacing =
-    system.type === 'boards' ? 8 : system.type === 'panel' ? system.panelWidth : system.postSpacing
-  const bays = Math.ceil(run / spacing)
-  const posts = bays + 1 + gates
-  const railsPerBay = height >= 8 ? 4 : height > 4 ? 3 : 2
-  const lines: TakeoffLine[] = []
-  const add = (item: string, qty: number, unit = 'pieces') => {
-    if (qty > 0) lines.push({ item, quantity: Math.ceil(qty), unit })
+  if (product.kind === 'fence') {
+    const run = Math.max(0, config.quantity - gates * gateWidth)
+    // Each set carries one post, so a run needs one more to finish, plus one more per gate.
+    const sections = Math.ceil(run / SECTION_FT)
+    const extraPosts = gates + 1
+    if (priced) {
+      add('Complete set (panel, post, cap)', sections, pricing.privacy.completeSet)
+      add('Extra post', extraPosts, pricing.privacy.post)
+      add('Extra post cap', extraPosts, pricing.privacy.postCap)
+    } else {
+      add('8 ft section', sections)
+      add('Post', sections + extraPosts)
+      add('Post cap', sections + extraPosts)
+    }
   }
-
-  switch (system.type) {
-    case 'boards':
-      add(`Boards, ${height} ft`, (run * 12) / system.boardCover)
-      add('Rails, 2×4 × 8 ft', bays * railsPerBay)
-      break
-    case 'slats':
-      add(`Boards, 1×6 × ${system.postSpacing} ft`, bays * Math.floor((height * 12) / system.slatPitch))
-      break
-    case 'panel':
-      add(`Panels, ${height} ft × ${system.panelWidth} ft`, bays)
-      break
-    case 'mesh':
-      add(`Mesh, ${height} ft × ${system.roll} ft`, run / system.roll, 'rolls')
-      add('Top rail, 21 ft', run / 21)
-      break
-    case 'rails':
-      add(`Rails, ${system.railLength} ft`, (run / system.railLength) * system.rails)
-      break
-  }
-  add('Posts', posts)
-  add('Walk gates with hardware', gates)
-  add('Concrete, 50 lb bags', posts * 2, 'bags')
+  add(`Gate, ${gateWidth} ft wide`, gates, pricing.privacyGate[gateWidth])
+  add('Gate latch', gates, pricing.gateLatch)
+  if (config.reinforced) add('Aluminum gate post insert', gates, pricing.gatePostInsert)
 
   return {
     lines,
-    materials: Math.round(run * product.price * factor + gates * GATE_PRICE.materials),
-    installation: product.install
-      ? Math.round(run * product.install * (1 + (factor - 1) * 0.5) + gates * GATE_PRICE.installation)
-      : null,
+    materials: priced ? lines.reduce((sum, l) => sum + (l.amount ?? 0), 0) : null,
+    installation:
+      config.installed && product.kind === 'fence' ? config.quantity * installationRate(config.quantity) : null,
   }
+}
+
+/** What we can total now. `partial` means some materials still need a price. */
+export function takeoffTotal(t: Takeoff) {
+  return { amount: (t.materials ?? 0) + (t.installation ?? 0), partial: t.materials === null }
 }

@@ -1,8 +1,7 @@
 name: Deploy to GitHub Pages
 
+# Manual only: the site is reviewed on Railway. Restore a push trigger to deploy automatically.
 on:
-  push:
-    branches: [main, claude/nifty-darwin-qjsnvw]
   workflow_dispatch:
 
 permissions:

@@ -1,73 +1,80 @@
 import { useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import type { Finish, Product } from '../data/products'
+import { installationRate, pricing } from '../data/pricing'
+import type { Color, Product } from '../data/products'
 import { money, number, plural } from '../lib/format'
 import { useQuoteList } from '../lib/quote-list'
-import { calculateTakeoff } from '../lib/takeoff'
+import { calculateTakeoff, takeoffTotal, type Configuration } from '../lib/takeoff'
 import { FenceDrawing } from './FenceDrawing'
-import { Sample } from './Sample'
 import { Segmented } from './Segmented'
 import { Stepper } from './Stepper'
 
 interface Props {
   product: Product
-  height: number
-  finish: Finish
-  onHeight: (h: number) => void
-  onFinish: (f: Finish) => void
+  color: Color
+  onColor: (c: Color) => void
   defaultQuantity?: number
-  /** Extra controls placed before the height selector. */
+  /** Extra controls placed before the others. */
   children?: ReactNode
 }
 
-/** Turns a length of fence into a parts list and a sample price. */
-export function Estimator({ product, height, finish, onHeight, onFinish, defaultQuantity, children }: Props) {
+/** Turns a length of fence into a parts list and a price. */
+export function Estimator({ product, color, onColor, defaultQuantity = 150, children }: Props) {
   const id = useId()
-  const isUnit = product.system.type === 'unit'
-  const [feet, setFeet] = useState(defaultQuantity ?? 150)
-  const [count, setCount] = useState(1)
-  const [gates, setGates] = useState(isUnit ? 0 : 1)
+  const isGate = product.kind === 'gate'
+  const hasPrice = Boolean(product.price)
+  const [quantity, setQuantity] = useState(isGate ? 1 : defaultQuantity)
+  const [gates, setGates] = useState(1)
+  const [gateWidth, setGateWidth] = useState(4)
+  const [reinforced, setReinforced] = useState(false)
   const [installed, setInstalled] = useState(false)
   const [added, setAdded] = useState<string | null>(null)
   const { add } = useQuoteList()
 
-  const quantity = isUnit ? count : feet
-  const activeGates = isUnit ? 0 : gates
-  const result = calculateTakeoff({ product, height, quantity, gates: activeGates })
-  const withInstall = installed && result.installation !== null
-  const total = result.materials + (withInstall ? result.installation! : 0)
-
-  const config = [product.slug, height, finish.name, quantity, activeGates, withInstall].join('|')
+  const gateCount = isGate ? 0 : gates
+  const anyGate = isGate || gates > 0
+  const config: Configuration = {
+    slug: product.slug, color: color.name, quantity, gates: gateCount, gateWidth,
+    reinforced: anyGate && reinforced, installed: installed && !isGate,
+  }
+  const result = calculateTakeoff(config, product)
+  const total = takeoffTotal(result)
+  const key = JSON.stringify(config)
+  const { standardRate, longRunRate, longRunOver } = pricing.installation
 
   return (
     <div className="estimator">
       <div className="estimator-inputs">
         {children}
-        <Segmented
-          label="Height"
-          value={String(height)}
-          options={product.heights.map((h) => ({ value: String(h), label: `${h} ft` }))}
-          onChange={(v) => onHeight(Number(v))}
-        />
-        <fieldset className="swatches">
-          <legend>Finish: <span>{finish.name}</span></legend>
-          {product.finishes.map((f) => (
-            <label key={f.name} title={f.name}>
-              <input type="radio" name={`${id}finish`} checked={f.name === finish.name} onChange={() => onFinish(f)} />
-              <span style={{ background: f.face }} />
-              <span className="sr-only">{f.name}</span>
-            </label>
-          ))}
-        </fieldset>
-        {isUnit ? (
-          <Stepper label="Quantity" value={count} min={1} max={999} onChange={setCount} />
+        {product.colors.length > 1 && (
+          <fieldset className="swatches">
+            <legend>Color: <span>{color.name}</span></legend>
+            {product.colors.map((c) => (
+              <label key={c.name} title={c.name}>
+                <input type="radio" name={`${id}color`} checked={c.name === color.name} onChange={() => onColor(c)} />
+                <span style={{ background: c.face }} />
+                <span className="sr-only">{c.name}</span>
+              </label>
+            ))}
+          </fieldset>
+        )}
+        {isGate ? (
+          <Stepper label="Gates" value={quantity} min={1} max={99} onChange={setQuantity} />
         ) : (
           <>
-            <Stepper label="Length" suffix="ft" value={feet} min={10} max={5000} step={10} onChange={setFeet} />
-            <Stepper label="Walk gates" value={gates} min={0} max={Math.min(9, Math.floor(feet / 8))} onChange={setGates} />
+            <Stepper label="Length" suffix="ft" value={quantity} min={10} max={5000} step={10} onChange={setQuantity} />
+            <Stepper label="Gates" value={gates} min={0} max={Math.min(9, Math.floor(quantity / 10))} onChange={setGates} />
           </>
         )}
-        {product.install && (
+        {anyGate && hasPrice && (
+          <Segmented
+            label="Gate width"
+            value={String(gateWidth)}
+            options={Object.keys(pricing.privacyGate).map((w) => ({ value: w, label: `${w} ft` }))}
+            onChange={(w) => setGateWidth(Number(w))}
+          />
+        )}
+        {!isGate && (
           <Segmented
             label="Service"
             value={installed ? 'install' : 'supply'}
@@ -78,50 +85,44 @@ export function Estimator({ product, height, finish, onHeight, onFinish, default
             onChange={(v) => setInstalled(v === 'install')}
           />
         )}
-        {/* Repeats the page's main drawing next to the controls that change it. */}
+        {anyGate && hasPrice && (
+          <label className="check">
+            <input type="checkbox" checked={reinforced} onChange={(e) => setReinforced(e.target.checked)} />
+            <span>Reinforce the gate post with an aluminum insert, {money(pricing.gatePostInsert)} each</span>
+          </label>
+        )}
+        {/* Repeats the page's main picture next to the controls that change it. */}
         <div className="estimator-preview">
-          <FenceDrawing
-            profile={product.profile}
-            height={height}
-            finish={finish}
-            bays={isUnit ? 1 : 3}
-            bayWidth={product.profile === 'drive-gate' ? undefined : isUnit ? 144 : 96}
-            frame={Math.max(...product.heights) + 0.6}
-          />
+          <FenceDrawing profile={product.profile} height={product.height} color={color} bays={3} gateWidth={gateWidth} frame={product.height + 10} />
         </div>
       </div>
 
       <div className="estimator-result">
-        <h3>{isUnit ? plural(quantity, 'piece') : `${number(quantity)} ft of ${product.name.toLowerCase()}`}</h3>
+        <h3>{isGate ? plural(quantity, 'privacy gate') : `${number(quantity)} ft of ${product.name.toLowerCase()}`}</h3>
         <ul>
           {result.lines.map((l) => (
             <li key={l.item}>
-              <span>{l.item}</span>
-              <span>{number(l.quantity)} {l.quantity === 1 ? l.unit.replace(/s$/, '') : l.unit}</span>
+              <span>{number(l.quantity)} × {l.item.charAt(0).toLowerCase() + l.item.slice(1)}</span>
+              {l.amount !== undefined && <span>{money(l.amount)}</span>}
             </li>
           ))}
         </ul>
         <dl>
-          <div><dt>Materials</dt><dd>{money(result.materials)}</dd></div>
-          {withInstall && <div><dt>Installation</dt><dd>{money(result.installation!)}</dd></div>}
-          <div className="total"><dt>Estimate <Sample>Sample price</Sample></dt><dd>{money(total)}</dd></div>
+          <div><dt>Materials</dt><dd>{result.materials === null ? 'On request' : money(result.materials)}</dd></div>
+          {result.installation !== null && (
+            <div><dt>Installation, ${installationRate(quantity)} a foot</dt><dd>{money(result.installation)}</dd></div>
+          )}
+          {!total.partial && <div className="total"><dt>Total before tax</dt><dd>{money(total.amount)}</dd></div>}
         </dl>
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={() => {
-            add({ slug: product.slug, height, finish: finish.name, quantity, gates: activeGates, installed: withInstall })
-            setAdded(config)
-          }}
-        >
-          {added === config ? 'Added to your quote' : 'Add to quote'}
+        <button type="button" className="btn btn-primary" onClick={() => { add(config); setAdded(key) }}>
+          {added === key ? 'Added to your quote' : 'Add to quote'}
         </button>
         <p className="estimator-note" role="status">
-          {added === config ? (
-            <>In your list. <Link to="/quote">Review and send</Link></>
-          ) : (
-            'Quantities assume one straight, level run. We confirm them before you order.'
-          )}
+          {added === key && <>In your list. <Link to="/quote">Review and send</Link>. </>}
+          {total.partial && 'Send us the list and we will price the materials. '}
+          {hasPrice && color.name !== 'White' && `Shown at the white price. We will confirm ${color.name.toLowerCase()}. `}
+          {result.installation !== null && `Installation is $${standardRate} a foot up to ${longRunOver} ft and $${longRunRate} a foot for longer runs. `}
+          {isGate ? 'Posts and installation are quoted separately.' : 'Assumes one straight, level run. We confirm the count before you order.'}
         </p>
       </div>
     </div>

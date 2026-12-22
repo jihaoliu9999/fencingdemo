@@ -4,31 +4,27 @@ import { CtaBand } from '../components/CtaBand'
 import { Estimator } from '../components/Estimator'
 import { Photo } from '../components/Photo'
 import { Sample } from '../components/Sample'
-import { categories, products, type Finish } from '../data/products'
+import { fences, getProduct, products, type Color } from '../data/products'
+import { money } from '../lib/format'
 import { usePageTitle } from '../lib/use-page'
 
 const buyers = [
-  { title: 'Fence contractors', body: 'Boards, panels, posts and fittings for the week’s jobs, from one supplier.' },
+  { title: 'Fence contractors', body: 'Panels, posts, caps and gate hardware for the week’s jobs.' },
   { title: 'Home builders', body: 'The same fence, repeated across every lot in a phase, priced once.' },
-  { title: 'Developers', body: 'Perimeter, amenity and pool fencing quoted from your site plan.' },
-  { title: 'Businesses and property managers', body: 'Security fencing, enclosures and replacement sections.' },
+  { title: 'Developers', body: 'Privacy, picket and ranch runs quoted from your site plan.' },
+  { title: 'Businesses and property managers', body: 'Screening, enclosures and replacement sections.' },
 ]
-
-const fenceProducts = products.filter((p) => p.system.type !== 'unit')
 
 export function Wholesale() {
   usePageTitle('Wholesale and contractor supply')
   const id = useId()
-  const [slug, setSlug] = useState('dog-ear-privacy')
-  const product = products.find((p) => p.slug === slug)!
-  const [height, setHeight] = useState(product.defaultHeight)
-  const [finish, setFinish] = useState<Finish>(product.finishes[0])
+  const [slug, setSlug] = useState('vinyl-privacy')
+  const product = getProduct(slug)!
+  const [color, setColor] = useState<Color>(product.colors[0])
 
   const choose = (next: string) => {
-    const p = products.find((x) => x.slug === next)!
     setSlug(next)
-    setHeight(p.defaultHeight)
-    setFinish(p.finishes[0])
+    setColor(getProduct(next)!.colors[0])
   }
 
   return (
@@ -36,8 +32,8 @@ export function Wholesale() {
       <section className="page-hero page-hero-dark">
         <div className="wrap">
           <div>
-            <h1>Fence materials, priced for the trade.</h1>
-            <p>Supplier-direct lumber, vinyl, metal and chain-link for contractors, builders, developers and businesses in Northern Virginia.</p>
+            <h1>Vinyl fence, priced for the trade.</h1>
+            <p>Supplier-direct panels, posts, gates and hardware for contractors, builders, developers and businesses in Northern Virginia.</p>
             <div className="actions">
               <Link to="/quote?type=trade" className="btn btn-light">Request trade pricing</Link>
               <a href="#takeoff" className="btn btn-outline-light" onClick={(e) => { e.preventDefault(); document.getElementById('takeoff')?.scrollIntoView({ behavior: 'smooth' }) }}>
@@ -45,7 +41,7 @@ export function Wholesale() {
               </a>
             </div>
           </div>
-          <Photo name="timber-shop" sizes="(min-width: 900px) 50vw, 100vw" priority />
+          <Photo name="privacy-corner" sizes="(min-width: 900px) 50vw, 100vw" priority />
         </div>
       </section>
 
@@ -60,23 +56,17 @@ export function Wholesale() {
         </div>
       </section>
 
-      <section className="section tint" id="takeoff">
+      <section className="section backdrop" id="takeoff">
         <div className="wrap">
           <div className="section-head">
             <h2>Parts list for a run</h2>
-            <p>Pick a system and enter the footage. The quantities update as you go, and you can send the list to us as a quote request.</p>
+            <p>Pick a style and enter the footage. The quantities update as you go, and you can send the list to us as a quote request.</p>
           </div>
-          <Estimator key={slug} product={product} height={height} finish={finish} onHeight={setHeight} onFinish={setFinish} defaultQuantity={400}>
+          <Estimator key={slug} product={product} color={color} onColor={setColor} defaultQuantity={400}>
             <div className="field field-system">
-              <label htmlFor={id}>Fence system</label>
+              <label htmlFor={id}>Fence style</label>
               <select id={id} value={slug} onChange={(e) => choose(e.target.value)}>
-                {categories.filter((c) => c.id !== 'gates').map((c) => (
-                  <optgroup key={c.id} label={c.label}>
-                    {fenceProducts.filter((p) => p.category === c.id).map((p) => (
-                      <option key={p.slug} value={p.slug}>{p.name}</option>
-                    ))}
-                  </optgroup>
-                ))}
+                {fences.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
               </select>
             </div>
           </Estimator>
@@ -85,13 +75,13 @@ export function Wholesale() {
 
       <section className="section">
         <div className="wrap split split-photo">
-          <Photo name="warehouse" sizes="(min-width: 900px) 55vw, 100vw" focus="35% 60%" />
+          <Photo name="privacy-grey" className="photo-crop" sizes="(min-width: 900px) 55vw, 100vw" focus="50% 45%" />
           <div>
             <h2>How trade orders work</h2>
             <p className="lede">Send a parts list, a drawing or a site plan. We price it as one order, and the pricing reflects the volume.</p>
             <ul className="ticks">
               <li>Trade pricing quoted per order, not published online</li>
-              <li>Loose boards, full panels, rolls or pallets</li>
+              <li>Full sets, or panels, posts and caps by the piece</li>
               <li>Pickup or job-site delivery</li>
               <li>Repeat orders from a saved list</li>
             </ul>
@@ -102,14 +92,14 @@ export function Wholesale() {
 
       <section className="section">
         <div className="wrap">
-          <div className="section-head"><h2>What we supply</h2><Link to="/products" className="text-link">Open the catalog</Link></div>
+          <div className="section-head"><h2>What we supply</h2><Link to="/products#parts" className="text-link">See the parts price list</Link></div>
           <ul className="stock">
-            {categories.map((c) => (
-              <li key={c.id}>
-                <Link to={`/products?category=${c.id}`}>
-                  <strong>{c.label}</strong>
-                  <span>{c.blurb}</span>
-                  <span>{products.filter((p) => p.category === c.id).length} products</span>
+            {products.map((p) => (
+              <li key={p.slug}>
+                <Link to={`/products/${p.slug}`}>
+                  <strong>{p.name}</strong>
+                  <span>{p.size}. {p.availability}.</span>
+                  <span>{p.price ? `From ${money(p.price.amount)}` : 'On request'}</span>
                 </Link>
               </li>
             ))}

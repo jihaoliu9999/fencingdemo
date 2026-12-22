@@ -1,4 +1,4 @@
-/* Chalk-line blue, white and cedar. Square-cut corners, one type family. */
+/* Chalk-line blue, white vinyl and a cedar accent. Square-cut corners, one type family. */
 :root {
   color-scheme: light;
 
@@ -10,6 +10,7 @@
   --line: #d9dcdc;
   --line-strong: #8b9297;
   --tint: #f2f3f0;
+  --sky: #cfdcf5;
   --paper: #fff;
   --cedar: #c98f56;
   --cedar-wash: #f8ecdd;

@@ -13,7 +13,7 @@ npm run dev        # http://localhost:5173
 
 ## Deployment
 
-Every push to the default branch builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). The build copies `index.html` to `404.html` so deep links work. `index.html` carries a `noindex` tag while the content is sample data; remove it at launch.
+The site is a static build and runs on Railway or any static host. An optional GitHub Pages workflow (`.github/workflows/deploy.yml`) can be run by hand. The build copies `index.html` to `404.html` so deep links work. `index.html` carries a `noindex` tag while the content is sample data; remove it at launch.
 
 ## What is here
 
@@ -21,21 +21,24 @@ Every push to the default branch builds and deploys to GitHub Pages (`.github/wo
 | --- | --- |
 | `src/pages` | One file per route |
 | `src/components` | Shared UI. `FenceDrawing` draws every fence style to scale; `Estimator` turns a length into a parts list |
-| `src/data` | All content: `site.ts` (business details), `products.ts`, `photos.ts`, `faqs.ts` |
+| `src/data` | All content: `site.ts` (business details), `pricing.ts`, `products.ts`, `photos.ts`, `faqs.ts` |
 | `src/lib` | Logic: material quantities, quote list, form checks, mock submission |
 | `src/styles` | `tokens.css` sets color, type and spacing; the rest builds on it |
 
 Stack: Vite, React, TypeScript, React Router and plain CSS. The font (Archivo) is bundled, so there are no third-party requests.
 
-## Sample data to replace before launch
+## Changing prices
 
-Confirmed by the brief: the company name, the region, the two divisions, supplier-direct pricing, and that installation is offered. Everything else is a placeholder:
+Every price is in `src/data/pricing.ts`: the privacy fence parts, gates, hardware and the installation rates. Change a number there and the product pages, price list, estimator and quote totals all follow. To price a picket or ranch fence, give it a `price` in `src/data/products.ts` and extend `calculateTakeoff` in `src/lib/takeoff.ts` with its parts.
 
-- **Contact details, hours, response time and service areas:** `site.sample` in `src/data/site.ts`
-- **Product range, specs, material and installation prices:** `src/data/products.ts`
-- **Quantity rules and height pricing:** `src/lib/takeoff.ts`
-- **Installation scope, trade terms and company commitments:** the Residential, Wholesale and About pages, tagged as drafts on the page
-- **Photos:** stand-ins under CC BY 2.0, credited at `/credits`. None show Fenceaholic work
+Products, sizes and set contents follow the supplier's site (typvcfence.com).
+
+## Still to confirm before launch
+
+- **Email, hours, response time and service areas:** `site.sample` in `src/data/site.ts`
+- **Prices for the flat-top picket, pointed picket and ranch fences:** shown as "Price on request"
+- **Installation scope, trade terms and company commitments:** tagged as drafts on the Residential, Wholesale and About pages
+- **Photos:** supplier product photos. Confirm permission to use them, or replace them with your own projects
 
 ## Forms
 
