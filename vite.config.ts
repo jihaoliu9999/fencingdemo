@@ -32,7 +32,8 @@ function inlineIntoHtml(): Plugin {
 export default defineConfig(({ mode }) => {
   const embed = mode === 'embed'
   return {
-    base: embed ? './' : '/',
+    // Set BASE_PATH when the site is served from a subfolder, as on GitHub Pages.
+    base: embed ? './' : (process.env.BASE_PATH ?? '/'),
     plugins: [react(), ...(embed ? [inlineIntoHtml()] : [])],
     build: embed ? { assetsInlineLimit: 1_000_000, cssCodeSplit: false } : {},
   }

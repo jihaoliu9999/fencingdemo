@@ -9,12 +9,11 @@ import './styles/pages.css'
 import { App } from './App'
 
 // The embedded review build runs in a sandboxed frame that has no URL of its own.
-const Router = import.meta.env.MODE === 'embed' ? MemoryRouter : BrowserRouter
+const embedded = import.meta.env.MODE === 'embed'
+const app = <App />
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Router>
-      <App />
-    </Router>
+    {embedded ? <MemoryRouter>{app}</MemoryRouter> : <BrowserRouter basename={import.meta.env.BASE_URL}>{app}</BrowserRouter>}
   </StrictMode>,
 )

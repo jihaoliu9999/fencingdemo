@@ -11,6 +11,10 @@ npm run dev        # http://localhost:5173
 
 `npm run build` type-checks and writes the site to `dist/`. The site uses client-side routes, so the host must serve `index.html` for unknown paths. `npm run build:preview` writes a version to `dist-embed/` that runs inside a sandboxed frame.
 
+## Deployment
+
+Every push to the default branch builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). The build copies `index.html` to `404.html` so deep links work. `index.html` carries a `noindex` tag while the content is sample data; remove it at launch.
+
 ## What is here
 
 | Path | What it holds |
