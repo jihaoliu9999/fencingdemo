@@ -1,0 +1,31 @@
+/* Chalk-line blue, white and cedar. Square-cut corners, one type family. */
+:root {
+  color-scheme: light;
+
+  --chalk: #1d3fbb;
+  --chalk-deep: #15308f;
+  --chalk-wash: #e8edfb;
+  --ink: #15181c;
+  --ink-2: #4d545c;
+  --line: #d9dcdc;
+  --line-strong: #8b9297;
+  --tint: #f2f3f0;
+  --paper: #fff;
+  --cedar: #c98f56;
+  --cedar-wash: #f8ecdd;
+  --cedar-ink: #6f4316;
+  --error: #b3261e;
+
+  --font: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --display: clamp(2.6rem, 1.5rem + 4.1vw, 5rem);
+  --h1: clamp(2.3rem, 1.6rem + 2.8vw, 4rem);
+  --h2: clamp(1.75rem, 1.35rem + 1.5vw, 2.6rem);
+  --h3: 1.25rem;
+  --lede: clamp(1.06rem, 1rem + 0.3vw, 1.25rem);
+
+  --gutter: clamp(20px, 4vw, 48px);
+  --section: clamp(64px, 8vw, 112px);
+  --radius: 4px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
