@@ -11,6 +11,7 @@ export function Footer() {
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <Logo />
+          <p className="slogan">{site.slogan}</p>
           <p>Vinyl fence supply and installation for homes, builders and businesses in {site.region}.</p>
         </div>
         <nav aria-label="Pages">

@@ -25,8 +25,8 @@ export function Home() {
     <>
       <section className="hero">
         <div className="hero-copy">
-          <h1>Vinyl fencing at supplier-direct prices.</h1>
-          <p>Quality privacy, picket and ranch fence for homes and job sites across Northern Virginia. Buy the materials, or have us install them too.</p>
+          <h1>Affordable and dependable vinyl fencing.</h1>
+          <p>Privacy, picket and ranch fence at supplier-direct prices, for homes and job sites across Northern Virginia. Buy the materials, or have us install them too.</p>
           <div className="actions">
             <Link to="/quote" className="btn btn-light">Get a quote</Link>
             <Link to="/products" className="btn btn-outline-light">Browse products</Link>

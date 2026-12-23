@@ -12,7 +12,7 @@ export function About() {
       <section className="about-hero">
         <div className="wrap">
           <h1>We sell good fence, and we keep the price fair.</h1>
-          <p className="lede">Fenceaholic supplies and installs vinyl fencing in Northern Virginia. We work with the homeowner replacing one side of a yard and the builder fencing a whole phase, and both buy from the same supply.</p>
+          <p className="lede">McLean Cornerstone Fencing supplies and installs vinyl fencing in Northern Virginia. We work with the homeowner replacing one side of a yard and the builder fencing a whole phase, and both buy from the same supply.</p>
         </div>
         <div className="wrap">
           <Photo name="privacy-street" sizes="(min-width: 1240px) 1160px, 100vw" focus="50% 60%" priority />
@@ -39,7 +39,7 @@ export function About() {
               <div><dt>Every quote is itemized</dt><dd>Materials and labor sit on separate lines, so you can see what each one costs.</dd></div>
               <div><dt>The right fence, not the biggest</dt><dd>If a lower or simpler style does the job, we will say so.</dd></div>
             </dl>
-            <p className="table-note"><Sample>Draft wording</Sample> Commitments to be approved by Fenceaholic.</p>
+            <p className="table-note"><Sample>Draft wording</Sample> Commitments to be approved by McLean Cornerstone Fencing.</p>
           </div>
         </div>
       </section>

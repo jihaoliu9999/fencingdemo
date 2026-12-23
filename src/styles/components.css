@@ -32,8 +32,8 @@
 .site-header { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
 .header-row { display: flex; align-items: center; gap: 16px; min-height: 72px; }
 .logo-link { display: flex; text-decoration: none; margin-right: auto; }
-.logo { display: inline-flex; align-items: center; gap: 11px; font-size: 1.375rem; font-weight: 740; font-stretch: 114%; letter-spacing: -0.035em; line-height: 1; }
-.logo svg { width: 28px; fill: var(--chalk); }
+.logo { display: inline-flex; align-items: center; gap: 12px; font-size: 1.125rem; font-weight: 740; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1.06; white-space: nowrap; }
+.logo svg { width: 36px; flex: none; fill: var(--chalk); }
 .logo-rail { fill: #fff; }
 .site-nav a { text-decoration: none; font-weight: 550; }
 .menu-toggle { width: 44px; height: 44px; display: grid; place-content: center; gap: 7px; }
@@ -52,16 +52,22 @@
   .site-nav a { padding: 15px 0; font-size: 1.375rem; font-weight: 640; border-bottom: 1px solid var(--line); }
   .site-nav a.active { color: var(--chalk); }
 }
-@media (max-width: 420px) {
+.header-cta, .logo-link, .menu-toggle { flex: none; }
+.header-cta { white-space: nowrap; }
+.cta-short { display: none; }
+@media (max-width: 480px) {
   .header-row { gap: 8px; }
-  .logo { font-size: 1.125rem; gap: 8px; }
-  .logo svg { width: 23px; }
-  .header-cta { padding-inline: 13px; font-size: 0.9375rem; }
+  .site-header .logo { font-size: 0.875rem; gap: 8px; }
+  .site-header .logo svg { width: 27px; }
+  .header-cta { padding-inline: 12px; gap: 6px; }
+  .cta-full { display: none; }
+  .cta-short { display: inline; }
 }
+@media (max-width: 360px) { .site-header .logo svg, .header-cta .count { display: none; } }
 @media (min-width: 900px) {
   .menu-toggle { display: none; }
-  .header-row { gap: 32px; }
-  .site-nav { display: flex; gap: clamp(20px, 2.4vw, 34px); }
+  .header-row { gap: clamp(16px, 2.4vw, 32px); }
+  .site-nav { display: flex; gap: clamp(16px, 2.2vw, 34px); }
   .site-nav a { position: relative; display: grid; align-items: center; height: 72px; }
   .site-nav a::after { content: ''; position: absolute; inset: auto 0 -1px; height: 4px; background: var(--chalk); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out); }
   .site-nav a.active::after { transform: none; }
@@ -77,7 +83,8 @@
 .site-footer nav, .footer-grid > div { display: grid; align-content: start; justify-items: start; }
 .site-footer a { text-decoration: none; padding-block: 6px; overflow-wrap: anywhere; }
 .site-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-.footer-brand { gap: 18px; }
+.footer-brand { gap: 14px; }
+.slogan { color: #fff; font-weight: 600; font-size: 1.125rem; }
 .footer-brand p { max-width: 32ch; }
 .footer-grid { display: grid; gap: 40px 32px; grid-template-columns: 1fr 1fr; }
 .footer-brand { grid-column: 1 / -1; }

@@ -1,6 +1,6 @@
-# Fenceaholic website
+# McLean Cornerstone Fencing website
 
-First-draft website for Fenceaholic, a fence supply and installation company in Northern Virginia. A working prototype, not a production release.
+First-draft website for McLean Cornerstone Fencing, a fence supply and installation company in Northern Virginia. A working prototype, not a production release.
 
 ## Run it
 

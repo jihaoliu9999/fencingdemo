@@ -1,6 +1,6 @@
 /**
  * Product photography from the supplier, TY PVC Fence Wholesale (typvcfence.com).
- * It shows the products we sell, not Fenceaholic installations. Confirm permission
+ * It shows the products we sell, not McLean Cornerstone Fencing installations. Confirm permission
  * to reuse it, or replace the files in /public/images with real project photos.
  */
 export interface PhotoInfo {

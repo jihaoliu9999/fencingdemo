@@ -36,7 +36,7 @@ export function Header() {
       <p className="draft-bar">Prototype for review. Email, hours and service area are samples, and the forms do not send yet.</p>
       <header className="site-header" data-open={open}>
         <div className="wrap header-row">
-          <Link to="/" className="logo-link" aria-label="Fenceaholic home">
+          <Link to="/" className="logo-link" aria-label="McLean Cornerstone Fencing home">
             <Logo />
           </Link>
           <nav id="site-nav" className="site-nav" aria-label="Main">
@@ -47,7 +47,8 @@ export function Header() {
             ))}
           </nav>
           <Link to="/quote" className="btn btn-primary btn-small header-cta">
-            Get a quote
+            <span className="cta-full">Get a quote</span>
+            <span className="cta-short">Quote</span>
             {items.length > 0 && (
               <span className="count" aria-label={`, ${items.length} in your list`}>
                 {items.length}

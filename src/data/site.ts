@@ -3,13 +3,14 @@
  * launch. Nothing else in the code hard-codes them.
  */
 export const site = {
-  name: 'Fenceaholic',
+  name: 'McLean Cornerstone Fencing',
+  slogan: 'Affordable and dependable',
   region: 'Northern Virginia',
   phone: { label: '(703) 687-7724', href: 'tel:+17036877724' },
 
   sample: {
-    email: 'hello@fenceaholic.example',
-    tradeEmail: 'trade@fenceaholic.example',
+    email: 'hello@mcleancornerstone.example',
+    tradeEmail: 'trade@mcleancornerstone.example',
     hours: [
       ['Monday to Friday', '7:00 am to 5:00 pm'],
       ['Saturday', '8:00 am to 1:00 pm'],

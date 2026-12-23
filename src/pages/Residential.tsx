@@ -89,7 +89,7 @@ export function Residential() {
                 ))}
               </tbody>
             </table>
-            <p className="table-note"><Sample>Draft scope</Sample> Service details to be confirmed by Fenceaholic.</p>
+            <p className="table-note"><Sample>Draft scope</Sample> Service details to be confirmed by McLean Cornerstone Fencing.</p>
           </div>
         </div>
       </section>
@@ -118,7 +118,7 @@ export function Residential() {
             <Photo name="pointed-close" sizes="(min-width: 900px) 40vw, 100vw" />
             <figcaption><Link to="/products/pointed-picket">Pointed picket</Link> behind planting</figcaption>
           </figure>
-          <p className="photo-note">Supplier photos of the products we sell, not Fenceaholic projects.</p>
+          <p className="photo-note">Supplier photos of the products we sell, not McLean Cornerstone Fencing projects.</p>
         </div>
       </section>
 
