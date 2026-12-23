@@ -19,10 +19,10 @@ const Context = createContext<QuoteList | null>(null)
 const isItems = (value: unknown): value is QuoteItem[] =>
   Array.isArray(value) && value.every((i) => i && typeof i.id === 'string' && Boolean(getProduct(i.slug)))
 
-const lineId = (i: Configuration) => [i.slug, i.color, i.gateWidth, i.reinforced, i.installed].join('|')
+const lineId = (i: Configuration) => [i.slug, i.gateWidth, i.reinforced, i.installed].join('|')
 
 export function QuoteListProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useStored<QuoteItem[]>('fenceaholic.quote-list.v2', [], isItems)
+  const [items, setItems] = useStored<QuoteItem[]>('fenceaholic.quote-list.v3', [], isItems)
 
   const value = useMemo<QuoteList>(
     () => ({

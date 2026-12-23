@@ -32,7 +32,7 @@ export function FenceRun() {
         <li key={p.slug} data-wide={p.kind === 'gate'} style={{ '--i': i } as CSSProperties}>
           <Link to={`/products/${p.slug}`}>
             <span className="bay">
-              <FenceDrawing profile={p.profile} height={p.height} color={p.colors[0]} />
+              <FenceDrawing profile={p.profile} height={p.height} />
             </span>
             <strong>{p.name}</strong>
             <span className="bay-note">{p.price ? `From ${money(p.price.amount)}` : 'Price on request'}</span>

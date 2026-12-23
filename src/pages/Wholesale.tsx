@@ -4,7 +4,7 @@ import { CtaBand } from '../components/CtaBand'
 import { Estimator } from '../components/Estimator'
 import { Photo } from '../components/Photo'
 import { Sample } from '../components/Sample'
-import { fences, getProduct, products, type Color } from '../data/products'
+import { fences, getProduct, products } from '../data/products'
 import { money } from '../lib/format'
 import { usePageTitle } from '../lib/use-page'
 
@@ -20,12 +20,6 @@ export function Wholesale() {
   const id = useId()
   const [slug, setSlug] = useState('vinyl-privacy')
   const product = getProduct(slug)!
-  const [color, setColor] = useState<Color>(product.colors[0])
-
-  const choose = (next: string) => {
-    setSlug(next)
-    setColor(getProduct(next)!.colors[0])
-  }
 
   return (
     <>
@@ -41,7 +35,7 @@ export function Wholesale() {
               </a>
             </div>
           </div>
-          <Photo name="privacy-corner" sizes="(min-width: 900px) 50vw, 100vw" priority />
+          <Photo name="privacy-street" sizes="(min-width: 900px) 80vw, 150vw" focus="30% 60%" priority />
         </div>
       </section>
 
@@ -62,10 +56,10 @@ export function Wholesale() {
             <h2>Parts list for a run</h2>
             <p>Pick a style and enter the footage. The quantities update as you go, and you can send the list to us as a quote request.</p>
           </div>
-          <Estimator key={slug} product={product} color={color} onColor={setColor} defaultQuantity={400}>
+          <Estimator key={slug} product={product} defaultQuantity={400}>
             <div className="field field-system">
               <label htmlFor={id}>Fence style</label>
-              <select id={id} value={slug} onChange={(e) => choose(e.target.value)}>
+              <select id={id} value={slug} onChange={(e) => setSlug(e.target.value)}>
                 {fences.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
               </select>
             </div>
@@ -75,7 +69,7 @@ export function Wholesale() {
 
       <section className="section">
         <div className="wrap split split-photo">
-          <Photo name="privacy-grey" className="photo-crop" sizes="(min-width: 900px) 55vw, 100vw" focus="50% 45%" />
+          <Photo name="privacy-yard" className="photo-crop" sizes="(min-width: 900px) 55vw, 100vw" />
           <div>
             <h2>How trade orders work</h2>
             <p className="lede">Send a parts list, a drawing or a site plan. We price it as one order, and the pricing reflects the volume.</p>

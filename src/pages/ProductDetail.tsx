@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { Estimator } from '../components/Estimator'
 import { Photo } from '../components/Photo'
@@ -14,7 +13,6 @@ export function ProductDetail() {
 
 function Detail({ product: p }: { product: Product }) {
   usePageTitle(p.name)
-  const [color, setColor] = useState(p.colors[0])
   const others = products.filter((x) => x.slug !== p.slug)
 
   return (
@@ -22,14 +20,14 @@ function Detail({ product: p }: { product: Product }) {
       <div className="wrap product-page">
         <nav className="crumbs" aria-label="Breadcrumb"><Link to="/products">All products</Link></nav>
         <div className="product-top">
-          <Photo name={color.photo ?? p.photo} className="product-photo" sizes="(min-width: 900px) 58vw, 100vw" priority />
+          <Photo name={p.photo} className="product-photo" sizes="(min-width: 900px) 58vw, 100vw" priority />
           <div className="product-intro">
             <h1>{p.name}</h1>
             <p className="lede">{p.description}</p>
             <p className="product-price"><PriceLine product={p} /></p>
             <dl className="facts">
               <div><dt>Size</dt><dd>{p.size}</dd></div>
-              <div><dt>Colors</dt><dd>{p.colors.length > 1 ? p.colors.map((c) => c.name).join(', ') : `${p.colors[0].name}. Ask about others.`}</dd></div>
+              <div><dt>Color</dt><dd>White</dd></div>
               <div><dt>Availability</dt><dd>{p.availability}</dd></div>
             </dl>
           </div>
@@ -39,7 +37,7 @@ function Detail({ product: p }: { product: Product }) {
       <section className="section backdrop">
         <div className="wrap">
           <div className="section-head"><h2>{p.kind === 'gate' ? 'Price your gate' : 'Price your run'}</h2></div>
-          <Estimator product={p} color={color} onColor={setColor} />
+          <Estimator product={p} />
         </div>
       </section>
 

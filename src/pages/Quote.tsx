@@ -197,17 +197,15 @@ export function Quote() {
 function QuoteLine({ item }: { item: QuoteItem }) {
   const { remove } = useQuoteList()
   const p = getProduct(item.slug)!
-  const color = p.colors.find((c) => c.name === item.color) ?? p.colors[0]
   const total = takeoffTotal(calculateTakeoff(item, p))
   const details = [
     p.kind === 'gate' ? `${plural(item.quantity, 'gate')}, ${item.gateWidth} ft wide` : `${number(item.quantity)} ft`,
-    color.name.toLowerCase(),
     item.gates > 0 && `${plural(item.gates, 'gate')} at ${item.gateWidth} ft`,
     item.reinforced && 'reinforced gate post',
   ].filter(Boolean)
   return (
     <li>
-      <FenceDrawing profile={p.profile} height={p.height} color={color} gateWidth={item.gateWidth} />
+      <FenceDrawing profile={p.profile} height={p.height} gateWidth={item.gateWidth} />
       <div>
         <Link to={`/products/${p.slug}`}>{p.name}</Link>
         <p>{details.join(', ')}. {item.installed ? 'Installed' : 'Materials only'}.</p>

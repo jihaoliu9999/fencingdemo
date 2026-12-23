@@ -2,15 +2,7 @@ import type { FenceProfile } from '../components/FenceDrawing'
 import type { PhotoKey } from './photos'
 import { pricing } from './pricing'
 
-/** The full range. Sizes and contents come from the supplier's product pages. */
-
-export interface Color {
-  name: string
-  face: string
-  /** Darker tone for edges and shadow. */
-  shade: string
-  photo?: PhotoKey
-}
+/** The full range. White only. Sizes and contents come from the supplier's product pages. */
 
 export interface Product {
   slug: string
@@ -23,7 +15,6 @@ export interface Product {
   /** Height in inches. */
   height: number
   size: string
-  colors: Color[]
   /** Starting price. Leave out to show "Price on request". */
   price?: { amount: number; unit: string }
   availability: string
@@ -33,14 +24,6 @@ export interface Product {
   photo: PhotoKey
   detailPhoto: PhotoKey
 }
-
-const white: Color = { name: 'White', face: '#ffffff', shade: '#8f9aa6' }
-const privacyColors: Color[] = [
-  { ...white, photo: 'privacy-white' },
-  { name: 'Tan', face: '#e3d3b4', shade: '#a8946d', photo: 'privacy-tan' },
-  { name: 'Grey', face: '#a9aeb2', shade: '#70777d', photo: 'privacy-grey' },
-  { name: 'Adobe', face: '#cdb298', shade: '#8f735a', photo: 'privacy-adobe' },
-]
 
 const specialOrder = 'Special order, about 2.5 to 3 months'
 
@@ -56,7 +39,6 @@ export const products: Product[] = [
     profile: 'privacy',
     height: 72,
     size: '6 ft high × 8 ft wide',
-    colors: privacyColors,
     price: { amount: pricing.privacy.completeSet, unit: 'per 8 ft set' },
     availability: 'In stock',
     inStock: true,
@@ -70,6 +52,7 @@ export const products: Product[] = [
     ],
     specs: [
       ['Panel', '6 ft high × 8 ft wide'],
+      ['Color', 'White'],
       ['Material', '100% virgin vinyl, UV resistant'],
       ['Post', '5 in × 5 in × 96 in'],
       ['Post types', 'Line, end and corner'],
@@ -89,7 +72,6 @@ export const products: Product[] = [
     profile: 'flat-picket',
     height: 48,
     size: '4 ft high × 8 ft wide',
-    colors: [white],
     availability: specialOrder,
     inStock: false,
     contents: [
@@ -101,6 +83,7 @@ export const products: Product[] = [
     ],
     specs: [
       ['Section', '4 ft high × 8 ft wide'],
+      ['Color', 'White'],
       ['Material', '100% virgin vinyl, UV resistant'],
       ['Rails', '2 in × 3 1/2 in × 94 in'],
       ['Post', '4 in × 4 in × 72 in'],
@@ -120,7 +103,6 @@ export const products: Product[] = [
     profile: 'pointed-picket',
     height: 48,
     size: '4 ft high × 8 ft wide',
-    colors: [white],
     availability: specialOrder,
     inStock: false,
     contents: [
@@ -133,6 +115,7 @@ export const products: Product[] = [
     ],
     specs: [
       ['Section', '4 ft high × 8 ft wide'],
+      ['Color', 'White'],
       ['Material', '100% virgin vinyl, UV resistant'],
       ['Rails', '2 in × 3 1/2 in × 94 in'],
       ['Post', '4 in × 4 in × 72 in'],
@@ -152,7 +135,6 @@ export const products: Product[] = [
     profile: 'ranch',
     height: 50,
     size: '50 in high × 8 ft wide',
-    colors: [white],
     availability: specialOrder,
     inStock: false,
     contents: [
@@ -162,6 +144,7 @@ export const products: Product[] = [
     ],
     specs: [
       ['Section', '50 in high × 8 ft wide'],
+      ['Color', 'White'],
       ['Material', '100% virgin vinyl, UV resistant'],
       ['Rails', '1 1/2 in × 5 1/2 in × 94 in'],
       ['Post', '5 in × 5 in × 72 in'],
@@ -180,7 +163,6 @@ export const products: Product[] = [
     profile: 'privacy-gate',
     height: 72,
     size: '6 ft high, 4 ft or 5 ft wide',
-    colors: privacyColors.map((c) => (c.name === 'Tan' ? c : { ...c, photo: undefined })),
     price: { amount: pricing.privacyGate[4], unit: 'at 4 ft wide' },
     availability: 'In stock',
     inStock: true,
@@ -191,12 +173,13 @@ export const products: Product[] = [
     specs: [
       ['Widths', '4 ft or 5 ft'],
       ['Height', '6 ft'],
+      ['Color', 'White'],
       ['Material', '100% virgin vinyl, UV resistant'],
       ['Latch', 'Sold separately'],
       ['Gate post insert', 'Aluminum, 96 in long, sold separately'],
     ],
-    photo: 'privacy-tan',
-    detailPhoto: 'privacy-street',
+    photo: 'privacy-street',
+    detailPhoto: 'privacy-yard',
   },
 ]
 

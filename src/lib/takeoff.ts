@@ -3,7 +3,6 @@ import { getProduct, type Product } from '../data/products'
 
 export interface Configuration {
   slug: string
-  color: string
   /** Linear feet for a fence, or a count for gates sold alone. */
   quantity: number
   gates: number

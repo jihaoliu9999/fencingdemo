@@ -138,18 +138,13 @@ input:not([type='radio']):focus-visible, select:focus-visible, textarea:focus-vi
 .field-error { color: var(--error); font-weight: 550; font-size: 0.9375rem; }
 .field[data-error='true'] :is(input, select, textarea) { border-color: var(--error); }
 
-.segmented legend, .swatches legend, .stepper > label { font-weight: 600; margin-bottom: 9px; display: block; }
+.segmented legend, .stepper > label { font-weight: 600; margin-bottom: 9px; display: block; }
 .segmented > div { display: inline-flex; flex-wrap: wrap; background: #fff; border: 1.5px solid var(--line-strong); border-radius: var(--radius); padding: 3px; gap: 3px; }
 .segmented label { position: relative; cursor: pointer; }
-.segmented input, .swatches input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; margin: 0; }
+.segmented input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; margin: 0; }
 .segmented span { display: grid; place-items: center; min-height: 42px; min-width: 58px; padding: 6px 16px; border-radius: 2px; font-weight: 550; transition: background-color 150ms ease, color 150ms ease; }
 .segmented input:checked + span { background: var(--ink); color: #fff; }
-.segmented input:focus-visible + span, .swatches input:focus-visible + span { outline: 3px solid var(--chalk); outline-offset: 2px; }
-.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
-.swatches legend span { font-weight: 400; color: var(--ink-2); }
-.swatches label { position: relative; }
-.swatches input + span { display: block; width: 46px; height: 46px; border-radius: var(--radius); border: 1px solid rgb(21 24 28 / 0.4); }
-.swatches input:checked + span { box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px var(--ink); }
+.segmented input:focus-visible + span { outline: 3px solid var(--chalk); outline-offset: 2px; }
 .stepper > div { display: inline-flex; align-items: center; background: #fff; border: 1.5px solid var(--line-strong); border-radius: var(--radius); }
 .stepper button { width: 48px; height: 48px; font-size: 1.375rem; }
 .stepper button:disabled { color: #b4babd; cursor: not-allowed; }

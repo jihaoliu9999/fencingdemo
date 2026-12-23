@@ -11,7 +11,7 @@ import { calculateTakeoff, takeoffTotal, type Configuration } from '../lib/takeo
 import { usePageTitle } from '../lib/use-page'
 
 const example: Configuration = {
-  slug: 'vinyl-privacy', color: 'White', quantity: 150, gates: 1, gateWidth: 4, reinforced: false, installed: true,
+  slug: 'vinyl-privacy', quantity: 150, gates: 1, gateWidth: 4, reinforced: false, installed: true,
 }
 const { standardRate, longRunRate, longRunOver } = pricing.installation
 
@@ -38,7 +38,7 @@ export function Home() {
       <section className="section backdrop run-section">
         <div className="wrap section-head">
           <h2>Find your fence</h2>
-          <p>Four styles and a matching gate, drawn to the same scale. Pick one for sizes, colors and pricing.</p>
+          <p>Four styles and a matching gate, drawn to the same scale. Pick one for sizes and pricing.</p>
         </div>
         <FenceRun />
         <div className="wrap run-more">
@@ -57,7 +57,7 @@ export function Home() {
             </div>
           </article>
           <article className="division-trade">
-            <Photo name="privacy-corner" sizes="(min-width: 900px) 50vw, 100vw" focus="65% 50%" />
+            <Photo name="privacy-street" sizes="(min-width: 900px) 70vw, 180vw" focus="30% 60%" />
             <div>
               <h2>For the trade</h2>
               <p>Panels, posts, caps, gates and hardware for contractors, builders and developers.</p>

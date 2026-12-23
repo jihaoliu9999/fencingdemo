@@ -12,7 +12,7 @@ import { site } from '../data/site'
 import { usePageTitle } from '../lib/use-page'
 
 const needs = [
-  { slug: 'vinyl-privacy', title: 'Privacy', body: 'Solid 6 ft panels, in four colors.' },
+  { slug: 'vinyl-privacy', title: 'Privacy', body: 'Solid 6 ft panels that close off the yard.' },
   { slug: 'pointed-picket', title: 'A front yard', body: 'Classic points that keep the house in view.' },
   { slug: 'flat-top-picket', title: 'A garden or side yard', body: 'Open pickets under a clean top rail.' },
   { slug: 'ranch-rail', title: 'Acreage', body: 'Three rails for paddocks and long runs.' },
@@ -56,7 +56,7 @@ export function Residential() {
                 <li key={n.slug}>
                   <Link to={`/products/${n.slug}`}>
                     <span className="need-figure">
-                      <FenceDrawing profile={p.profile} height={p.height} color={p.colors[0]} />
+                      <FenceDrawing profile={p.profile} height={p.height} />
                     </span>
                     <h3>{n.title}</h3>
                     <p>{n.body}</p>

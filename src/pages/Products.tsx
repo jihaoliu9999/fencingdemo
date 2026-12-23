@@ -15,7 +15,7 @@ export function Products() {
       <div className="wrap catalog">
         <header className="catalog-head">
           <h1>Vinyl fences and gates</h1>
-          <p>Four styles, all 100% virgin vinyl and UV resistant. Open one to enter your footage and get a parts list.</p>
+          <p>Four styles in white, all 100% virgin vinyl and UV resistant. Open one to enter your footage and get a parts list.</p>
         </header>
         <ul className="product-grid">
           {fences.map((p) => (
@@ -26,7 +26,7 @@ export function Products() {
 
       <section className="section backdrop">
         <div className="wrap split split-photo">
-          <FenceDrawing profile={gate.profile} height={gate.height} color={gate.colors[0]} />
+          <FenceDrawing profile={gate.profile} height={gate.height} />
           <div>
             <h2>Privacy gates</h2>
             <p className="lede">{gate.summary}</p>

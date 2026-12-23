@@ -1,7 +1,7 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { installationRate, pricing } from '../data/pricing'
-import type { Color, Product } from '../data/products'
+import type { Product } from '../data/products'
 import { money, number, plural } from '../lib/format'
 import { useQuoteList } from '../lib/quote-list'
 import { calculateTakeoff, takeoffTotal, type Configuration } from '../lib/takeoff'
@@ -11,16 +11,13 @@ import { Stepper } from './Stepper'
 
 interface Props {
   product: Product
-  color: Color
-  onColor: (c: Color) => void
   defaultQuantity?: number
   /** Extra controls placed before the others. */
   children?: ReactNode
 }
 
 /** Turns a length of fence into a parts list and a price. */
-export function Estimator({ product, color, onColor, defaultQuantity = 150, children }: Props) {
-  const id = useId()
+export function Estimator({ product, defaultQuantity = 150, children }: Props) {
   const isGate = product.kind === 'gate'
   const hasPrice = Boolean(product.price)
   const [quantity, setQuantity] = useState(isGate ? 1 : defaultQuantity)
@@ -34,7 +31,7 @@ export function Estimator({ product, color, onColor, defaultQuantity = 150, chil
   const gateCount = isGate ? 0 : gates
   const anyGate = isGate || gates > 0
   const config: Configuration = {
-    slug: product.slug, color: color.name, quantity, gates: gateCount, gateWidth,
+    slug: product.slug, quantity, gates: gateCount, gateWidth,
     reinforced: anyGate && reinforced, installed: installed && !isGate,
   }
   const result = calculateTakeoff(config, product)
@@ -46,18 +43,6 @@ export function Estimator({ product, color, onColor, defaultQuantity = 150, chil
     <div className="estimator">
       <div className="estimator-inputs">
         {children}
-        {product.colors.length > 1 && (
-          <fieldset className="swatches">
-            <legend>Color: <span>{color.name}</span></legend>
-            {product.colors.map((c) => (
-              <label key={c.name} title={c.name}>
-                <input type="radio" name={`${id}color`} checked={c.name === color.name} onChange={() => onColor(c)} />
-                <span style={{ background: c.face }} />
-                <span className="sr-only">{c.name}</span>
-              </label>
-            ))}
-          </fieldset>
-        )}
         {isGate ? (
           <Stepper label="Gates" value={quantity} min={1} max={99} onChange={setQuantity} />
         ) : (
@@ -93,7 +78,7 @@ export function Estimator({ product, color, onColor, defaultQuantity = 150, chil
         )}
         {/* Repeats the page's main picture next to the controls that change it. */}
         <div className="estimator-preview">
-          <FenceDrawing profile={product.profile} height={product.height} color={color} bays={3} gateWidth={gateWidth} frame={product.height + 10} />
+          <FenceDrawing profile={product.profile} height={product.height} bays={3} gateWidth={gateWidth} frame={product.height + 10} />
         </div>
       </div>
 
@@ -120,7 +105,6 @@ export function Estimator({ product, color, onColor, defaultQuantity = 150, chil
         <p className="estimator-note" role="status">
           {added === key && <>In your list. <Link to="/quote">Review and send</Link>. </>}
           {total.partial && 'Send us the list and we will price the materials. '}
-          {hasPrice && color.name !== 'White' && `Shown at the white price. We will confirm ${color.name.toLowerCase()}. `}
           {result.installation !== null && `Installation is $${standardRate} a foot up to ${longRunOver} ft and $${longRunRate} a foot for longer runs. `}
           {isGate ? 'Posts and installation are quoted separately.' : 'Assumes one straight, level run. We confirm the count before you order.'}
         </p>

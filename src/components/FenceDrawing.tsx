@@ -1,11 +1,14 @@
 import type { ReactElement } from 'react'
-import type { Color } from '../data/products'
 
 /**
  * Scale elevation drawings of each fence style. One SVG unit is one inch, so
  * styles can be compared side by side. Sizes follow the supplier's specs.
  */
 export type FenceProfile = 'privacy' | 'flat-picket' | 'pointed-picket' | 'ranch' | 'privacy-gate'
+
+/** Face and edge tones for white vinyl. */
+const white = { face: '#ffffff', shade: '#8f9aa6' }
+type Color = typeof white
 
 interface Bay {
   h: number
@@ -94,14 +97,13 @@ interface Props {
   profile: FenceProfile
   /** Height in inches. */
   height: number
-  color: Color
   bays?: number
   gateWidth?: number
   /** Height of the drawing area in inches, so several drawings can share a scale. */
   frame?: number
 }
 
-export function FenceDrawing({ profile, height, color, bays = 1, gateWidth = 4, frame = 84 }: Props) {
+export function FenceDrawing({ profile, height, bays = 1, gateWidth = 4, frame = 84 }: Props) {
   const isGate = profile === 'privacy-gate'
   const count = isGate ? 1 : bays
   const width = isGate ? SECTION * 1.5 : SECTION
@@ -112,10 +114,10 @@ export function FenceDrawing({ profile, height, color, bays = 1, gateWidth = 4, 
     <svg className="fence-drawing" viewBox={`${-pad} ${-frame} ${run + pad * 2} ${frame + 1}`} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       {range(count).map((i) => (
         <g key={i} transform={`translate(${i * width} 0)`}>
-          {bay[profile]({ h: height, c: color, gateWidth })}
+          {bay[profile]({ h: height, c: white, gateWidth })}
         </g>
       ))}
-      {range(count + 1).map((i) => post(i * width, height + 2, postSize, color))}
+      {range(count + 1).map((i) => post(i * width, height + 2, postSize, white))}
       <path d={`M${-pad} 0H${run + pad}`} className="ground" />
     </svg>
   )
